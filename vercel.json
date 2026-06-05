@@ -1,0 +1,13 @@
+{
+  "buildCommand": "pnpm build",
+  "devCommand": "pnpm dev",
+  "installCommand": "pnpm install",
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "env": {
+    "VITE_API_URL": "@vite_api_url",
+    "VITE_WHATSAPP_PHONE_ID": "@vite_whatsapp_phone_id",
+    "VITE_WHATSAPP_ACCESS_TOKEN": "@vite_whatsapp_access_token",
+    "VITE_WHATSAPP_RECIPIENT": "@vite_whatsapp_recipient"
+  }
+}
