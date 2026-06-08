@@ -23,7 +23,7 @@ const NameScreen: React.FC<NameScreenProps> = ({ onNext, onPrevious }) => {
   return (
     <div className="screen form-screen">
       <div className="progress-bar">
-        <div className="progress-fill" style={{ width: '22%' }}></div>
+        <div className="progress-fill" style={{ width: '28%' }}></div>
       </div>
       
       <div className="screen-content">

@@ -41,7 +41,7 @@ const WhatsAppScreen: React.FC<WhatsAppScreenProps> = ({ onNext, onPrevious }) =
   return (
     <div className="screen form-screen">
       <div className="progress-bar">
-        <div className="progress-fill" style={{ width: '33%' }}></div>
+        <div className="progress-fill" style={{ width: '42%' }}></div>
       </div>
       
       <div className="screen-content">
