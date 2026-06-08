@@ -43,7 +43,22 @@ body {
   align-items: center;
   justify-content: center;
   padding: 40px;
+  position: relative;
+  overflow: hidden;
   animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Decorative cat paw prints in the logo colors */
+.screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg transform='translate(10 20) scale(0.8) rotate(-15)' fill='%232B8A99'%3E%3Cellipse cx='50' cy='66' rx='20' ry='16'/%3E%3Cellipse cx='28' cy='44' rx='7.5' ry='10'/%3E%3Cellipse cx='43' cy='32' rx='7.5' ry='11'/%3E%3Cellipse cx='57' cy='32' rx='7.5' ry='11'/%3E%3Cellipse cx='72' cy='44' rx='7.5' ry='10'/%3E%3C/g%3E%3Cg transform='translate(185 30) scale(0.85) rotate(28)' fill='%233A9AAA'%3E%3Cellipse cx='50' cy='66' rx='20' ry='16'/%3E%3Cellipse cx='28' cy='44' rx='7.5' ry='10'/%3E%3Cellipse cx='43' cy='32' rx='7.5' ry='11'/%3E%3Cellipse cx='57' cy='32' rx='7.5' ry='11'/%3E%3Cellipse cx='72' cy='44' rx='7.5' ry='10'/%3E%3C/g%3E%3Cg transform='translate(45 170) scale(0.75) rotate(12)' fill='%233A9AAA'%3E%3Cellipse cx='50' cy='66' rx='20' ry='16'/%3E%3Cellipse cx='28' cy='44' rx='7.5' ry='10'/%3E%3Cellipse cx='43' cy='32' rx='7.5' ry='11'/%3E%3Cellipse cx='57' cy='32' rx='7.5' ry='11'/%3E%3Cellipse cx='72' cy='44' rx='7.5' ry='10'/%3E%3C/g%3E%3Cg transform='translate(200 180) scale(0.8) rotate(-28)' fill='%231F5F6A'%3E%3Cellipse cx='50' cy='66' rx='20' ry='16'/%3E%3Cellipse cx='28' cy='44' rx='7.5' ry='10'/%3E%3Cellipse cx='43' cy='32' rx='7.5' ry='11'/%3E%3Cellipse cx='57' cy='32' rx='7.5' ry='11'/%3E%3Cellipse cx='72' cy='44' rx='7.5' ry='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 260px 260px;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
 }
 
 @keyframes fadeIn {
@@ -61,6 +76,8 @@ body {
   max-width: 600px;
   width: 100%;
   text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
 /* Typography */

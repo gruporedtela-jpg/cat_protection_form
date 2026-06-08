@@ -23,10 +23,8 @@ function formatFormDataToMessage(formData) {
 📍 Endereço: ${formData.address}
 
 *Informações sobre Proteção:*
-🛡️ O que deseja proteger: ${protectionList}
-💡 Solução de interesse: ${formData.solution}
-🚪 Gato já tentou escapar: ${formData.escaped}
-✉️ Deseja avaliação por WhatsApp: ${formData.whatsappOptin}
+🛡️ Onde deseja a rede: ${protectionList}
+🔧 Tela removível: ${formData.removable}
 
 ⏰ Data/Hora: ${timestamp}
 

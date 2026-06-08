@@ -13,8 +13,8 @@ const ProtectionScreen: React.FC<ProtectionScreenProps> = ({ onNext, onPrevious 
     'Sacada',
     'Muro',
     'Quintal',
-    'Escada',
-    'Área de serviço',
+    'Garden',
+    'Tela removível',
     'Gatil',
     'Mão Francesa',
   ];
@@ -36,11 +36,11 @@ const ProtectionScreen: React.FC<ProtectionScreenProps> = ({ onNext, onPrevious 
   return (
     <div className="screen form-screen">
       <div className="progress-bar">
-        <div className="progress-fill" style={{ width: '55%' }}></div>
+        <div className="progress-fill" style={{ width: '85%' }}></div>
       </div>
       
       <div className="screen-content">
-        <h2 className="screen-question">O que você deseja proteger?</h2>
+        <h2 className="screen-question">Onde você deseja a rede de proteção?</h2>
         
         <div className="options-grid">
           {options.map((option) => (
@@ -71,7 +71,7 @@ const ProtectionScreen: React.FC<ProtectionScreenProps> = ({ onNext, onPrevious 
             disabled={selected.length === 0}
             style={{ opacity: selected.length > 0 ? 1 : 0.5 }}
           >
-            Próximo →
+            Finalizar →
           </button>
         </div>
       </div>

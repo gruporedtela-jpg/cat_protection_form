@@ -6,20 +6,14 @@ import NameScreen from './components/NameScreen';
 import WhatsAppScreen from './components/WhatsAppScreen';
 import AddressScreen from './components/AddressScreen';
 import ProtectionScreen from './components/ProtectionScreen';
-import SolutionScreen from './components/SolutionScreen';
-import EscapeScreen from './components/EscapeScreen';
-import WhatsAppOptinScreen from './components/WhatsAppOptinScreen';
 import ThankYouScreen from './components/ThankYouScreen';
-import { sendFormDataToWhatsApp, simulateSend } from './services/whatsappService';
+import { sendFormDataToWhatsApp } from './services/whatsappService';
 
 export interface FormData {
   name: string;
   whatsapp: string;
   address: string;
   protection: string[];
-  solution: string;
-  escaped: string;
-  whatsappOptin: string;
 }
 
 function App() {
@@ -29,9 +23,6 @@ function App() {
     whatsapp: '',
     address: '',
     protection: [],
-    solution: '',
-    escaped: '',
-    whatsappOptin: '',
   });
 
   const handleNext = (data: Partial<FormData>) => {
@@ -45,19 +36,20 @@ function App() {
     }
   };
 
-  const handleSubmit = async () => {
-    console.log('Formulário completo:', formData);
-    
-    // Tentar enviar para WhatsApp
-    if (formData.whatsappOptin === 'Sim') {
-      const result = await sendFormDataToWhatsApp(formData, 'serverless');
-      console.log('Resultado do envio:', result);
-    } else {
-      // Se não quer receber por WhatsApp, apenas simular
-      simulateSend(formData);
-    }
-    
-    setCurrentStep(currentStep + 1);
+  const handleSubmit = async (finalData: FormData) => {
+    console.log('Formulário completo:', finalData);
+
+    // Enviar dados para a equipe (função serverless / WhatsApp)
+    const result = await sendFormDataToWhatsApp(finalData, 'serverless');
+    console.log('Resultado do envio:', result);
+
+    setCurrentStep((step) => step + 1);
+  };
+
+  const handleProtection = (protection: string[]) => {
+    const finalData = { ...formData, protection };
+    setFormData(finalData);
+    handleSubmit(finalData);
   };
 
   const screens = [
@@ -65,10 +57,7 @@ function App() {
     <NameScreen key="name" onNext={(name) => handleNext({ name })} onPrevious={handlePrevious} />,
     <WhatsAppScreen key="whatsapp" onNext={(whatsapp) => handleNext({ whatsapp })} onPrevious={handlePrevious} />,
     <AddressScreen key="address" onNext={(address) => handleNext({ address })} onPrevious={handlePrevious} />,
-    <ProtectionScreen key="protection" onNext={(protection) => handleNext({ protection })} onPrevious={handlePrevious} />,
-    <SolutionScreen key="solution" onNext={(solution) => handleNext({ solution })} onPrevious={handlePrevious} />,
-    <EscapeScreen key="escape" onNext={(escaped) => handleNext({ escaped })} onPrevious={handlePrevious} />,
-    <WhatsAppOptinScreen key="optin" onNext={(whatsappOptin) => { handleNext({ whatsappOptin }); handleSubmit(); }} onPrevious={handlePrevious} />,
+    <ProtectionScreen key="protection" onNext={handleProtection} onPrevious={handlePrevious} />,
     <ThankYouScreen key="thankyou" />,
   ];
 
