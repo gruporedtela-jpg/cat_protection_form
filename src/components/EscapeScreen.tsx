@@ -19,7 +19,7 @@ const EscapeScreen: React.FC<EscapeScreenProps> = ({ onNext, onPrevious }) => {
   return (
     <div className="screen form-screen">
       <div className="progress-bar">
-        <div className="progress-fill" style={{ width: '77%' }}></div>
+        <div className="progress-fill" style={{ width: '100%' }}></div>
       </div>
       
       <div className="screen-content">

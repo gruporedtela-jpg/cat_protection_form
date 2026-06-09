@@ -19,14 +19,12 @@ function formatFormDataToMessage(formData) {
 
 *Dados do Cliente:*
 📝 Nome: ${formData.name}
-📱 WhatsApp: ${formData.whatsapp}
 📍 Endereço: ${formData.address}
+📱 WhatsApp: ${formData.whatsapp}
 
 *Informações sobre Proteção:*
 🛡️ O que deseja proteger: ${protectionList}
-💡 Solução de interesse: ${formData.solution}
 🚪 Gato já tentou escapar: ${formData.escaped}
-✉️ Deseja avaliação por WhatsApp: ${formData.whatsappOptin}
 
 ⏰ Data/Hora: ${timestamp}
 
@@ -92,7 +90,7 @@ exports.handler = async (event, context) => {
     const { formData, message, timestamp } = JSON.parse(event.body);
 
     // Validar dados obrigatórios
-    if (!formData || !formData.name || !formData.whatsapp || !formData.address) {
+    if (!formData || !formData.name || !formData.address) {
       return {
         statusCode: 400,
         body: JSON.stringify({
@@ -104,7 +102,7 @@ exports.handler = async (event, context) => {
 
     console.log('📨 Nova submissão recebida:', {
       nome: formData.name,
-      whatsapp: formData.whatsapp,
+      endereco: formData.address,
       timestamp,
     });
 

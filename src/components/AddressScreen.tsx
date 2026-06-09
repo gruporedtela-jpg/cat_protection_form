@@ -23,7 +23,7 @@ const AddressScreen: React.FC<AddressScreenProps> = ({ onNext, onPrevious }) => 
   return (
     <div className="screen form-screen">
       <div className="progress-bar">
-        <div className="progress-fill" style={{ width: '44%' }}></div>
+        <div className="progress-fill" style={{ width: '40%' }}></div>
       </div>
       
       <div className="screen-content">

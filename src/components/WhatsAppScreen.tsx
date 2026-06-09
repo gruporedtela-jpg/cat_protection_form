@@ -8,24 +8,8 @@ interface WhatsAppScreenProps {
 const WhatsAppScreen: React.FC<WhatsAppScreenProps> = ({ onNext, onPrevious }) => {
   const [whatsapp, setWhatsapp] = useState('');
 
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.replace(/\D/g, '');
-    
-    if (value.length > 11) {
-      value = value.slice(0, 11);
-    }
-    
-    if (value.length <= 2) {
-      setWhatsapp(value);
-    } else if (value.length <= 7) {
-      setWhatsapp(`(${value.slice(0, 2)}) ${value.slice(2)}`);
-    } else {
-      setWhatsapp(`(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`);
-    }
-  };
-
   const handleNext = () => {
-    if (whatsapp.replace(/\D/g, '').length === 11) {
+    if (whatsapp.trim()) {
       onNext(whatsapp);
     }
   };
@@ -36,31 +20,25 @@ const WhatsAppScreen: React.FC<WhatsAppScreenProps> = ({ onNext, onPrevious }) =
     }
   };
 
-  const isValid = whatsapp.replace(/\D/g, '').length === 11;
-
   return (
     <div className="screen form-screen">
       <div className="progress-bar">
-        <div className="progress-fill" style={{ width: '33%' }}></div>
+        <div className="progress-fill" style={{ width: '80%' }}></div>
       </div>
-      
+
       <div className="screen-content">
-        <h2 className="screen-question">Qual é o seu WhatsApp?</h2>
-        
+        <h2 className="screen-question">Qual seu número de WhatsApp?</h2>
+
         <input
           type="tel"
           className="input-field"
-          placeholder="(11) 99999-9999"
+          placeholder="(00) 00000-0000"
           value={whatsapp}
-          onChange={handlePhoneChange}
+          onChange={(e) => setWhatsapp(e.target.value)}
           onKeyPress={handleKeyPress}
           autoFocus
         />
-        
-        <p className="input-hint">
-          {whatsapp.replace(/\D/g, '').length}/11 dígitos
-        </p>
-        
+
         <div className="nav-buttons">
           <button className="btn btn-secondary" onClick={onPrevious}>
             ← Voltar
@@ -68,8 +46,8 @@ const WhatsAppScreen: React.FC<WhatsAppScreenProps> = ({ onNext, onPrevious }) =
           <button
             className="btn btn-primary"
             onClick={handleNext}
-            disabled={!isValid}
-            style={{ opacity: isValid ? 1 : 0.5 }}
+            disabled={!whatsapp.trim()}
+            style={{ opacity: whatsapp.trim() ? 1 : 0.5 }}
           >
             Próximo →
           </button>
