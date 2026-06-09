@@ -13,8 +13,8 @@ const ProtectionScreen: React.FC<ProtectionScreenProps> = ({ onNext, onPrevious 
     'Sacada',
     'Muro',
     'Quintal',
-    'Escada',
-    'Área de serviço',
+    'Garden',
+    'Tela removível',
     'Gatil',
     'Mão Francesa',
   ];
@@ -36,7 +36,7 @@ const ProtectionScreen: React.FC<ProtectionScreenProps> = ({ onNext, onPrevious 
   return (
     <div className="screen form-screen">
       <div className="progress-bar">
-        <div className="progress-fill" style={{ width: '55%' }}></div>
+        <div className="progress-fill" style={{ width: '60%' }}></div>
       </div>
       
       <div className="screen-content">

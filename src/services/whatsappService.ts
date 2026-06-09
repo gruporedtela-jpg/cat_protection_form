@@ -26,14 +26,12 @@ export const formatFormDataToMessage = (formData: FormData): string => {
 
 *Dados do Cliente:*
 📝 Nome: ${formData.name}
-📱 WhatsApp: ${formData.whatsapp}
 📍 Endereço: ${formData.address}
+📱 WhatsApp: ${formData.whatsapp}
 
 *Informações sobre Proteção:*
 🛡️ O que deseja proteger: ${protectionList}
-💡 Solução de interesse: ${formData.solution}
 🚪 Gato já tentou escapar: ${formData.escaped}
-✉️ Deseja avaliação por WhatsApp: ${formData.whatsappOptin}
 
 ⏰ Data/Hora: ${timestamp}
 
